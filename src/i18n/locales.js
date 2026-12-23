@@ -17,14 +17,15 @@
 
 import enJp from "./locales/en-jp"
 import enGl from "./locales/en-gl"
+import zhJp from "./locales/zh-jp"
 
 // Order here controls the order shown in the locale picker.
-const REGISTERED_LOCALES = [enJp, enGl]
+const REGISTERED_LOCALES = [zhJp, enJp, enGl]
 
 // The locale used when nothing else is available (and the implicit root
 // for any locale whose `extends` chain doesn't terminate at a registered
 // parent).
-const FALLBACK_LOCALE_ID = "en-jp"
+const FALLBACK_LOCALE_ID = "zh-jp"
 
 // Locale ids that older builds saved to localStorage. Map them onto the
 // current ids so returning users keep their preference.
