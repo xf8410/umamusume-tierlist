@@ -221,7 +221,7 @@ class Filters extends React.Component {
             className="h-4 w-4 text-blue-600 border-slate-300 dark:border-zinc-700 rounded focus:ring-blue-500 dark:bg-zinc-950 cursor-pointer"
           />
           <span className="text-xs font-medium text-blue-800 dark:text-blue-200">
-            Show All MLB SSRs (rentals)
+            {t.showAllMlbSsr}
           </span>
         </label>
         <button
