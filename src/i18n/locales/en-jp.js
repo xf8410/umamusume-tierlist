@@ -15,6 +15,12 @@ const locale = {
     appTitle: "Uma Musume Support Card Tier List",
     serverShort: { jp: "JP", gl: "Global" },
     referenceDoc: "Ref Doc",
+    defaultScenarioNote: (scenario) =>
+      `Defaults to the ${scenario} scenario and doesn't consider skills, only stats.`,
+    loadingCards: "Loading card data…",
+    loadCardsError:
+      "Couldn't load the card data for this server. Please reload the page.",
+    toggleDarkMode: "Toggle Dark Mode",
     serverLabel: "Server",
     localeLabel: "Language",
 
@@ -55,6 +61,7 @@ const locale = {
     collectionLoadedFiltered: (shown, total) =>
       `Showing ${shown} of ${total} owned card${total === 1 ? "" : "s"} for this server.`,
     discardCollection: "Discard collection",
+    showAllMlbSsr: "Show All MLB SSRs (rentals)",
     importErrorInvalidJson:
       "Could not parse JSON. Make sure you pasted the whole export.",
     importErrorNoSupports: "No supports found in the selected server's data.",
@@ -135,6 +142,14 @@ const locale = {
       highlander: "Highlander",
       "race-bonus": "Race Bonus",
     },
+
+    changeBannerTitle: "Hey, things changed! What gives?",
+    changeBannerBody: [
+      'The tier list previously counted how much bond all the cards need, and then used that as the target for when the rainbow phase ends. (Every turn, you get "Bond Rate" bond added, and once that number exceeds the total bond required for all your cards, it switches to calculating rainbow gains instead of normal training gains.)',
+      "Now, it assumes a full deck when it comes to bond, so the bond required before rainbows remains relatively constant whether there are 1 or 5 cards in the deck.",
+      "Before this change, there was some weird behaviour where certain cards would have their score lowered the more cards you added, since adding them delays the rainbow phase. (e.g. with 3 cards you need, say, 200 bond total after considering starting bond, but adding a fourth increases it to, say, 270 total. With the default 10 bond per turn set, that's an extra 7 turns where the cards aren't rainbowing.)",
+      "This should be more stable and closer to realistic when you don't have 5 cards selected.",
+    ],
   },
 }
 
