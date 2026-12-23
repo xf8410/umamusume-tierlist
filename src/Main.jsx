@@ -277,12 +277,10 @@ class Main extends React.Component {
                   </span>
                 </h1>
                 <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">
-                  Defaults to the{" "}
-                  <span className="font-semibold">
-                    {t.scenarioLabels[serverConfig.defaultScenario] ||
-                      serverConfig.defaultScenario}
-                  </span>{" "}
-                  scenario and doesn't consider skills, only stats.
+                  {t.defaultScenarioNote(
+                    t.scenarioLabels[serverConfig.defaultScenario] ||
+                      serverConfig.defaultScenario
+                  )}
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-3 md:mt-0 md:ml-4">
@@ -295,7 +293,7 @@ class Main extends React.Component {
                   >
                     {SERVER_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        {opt.label}
+                        {t.serverShort[opt.value] || opt.label}
                       </option>
                     ))}
                   </select>
@@ -331,9 +329,7 @@ class Main extends React.Component {
                 chunk has arrived. */}
             {cards.length === 0 ? (
               <div className="max-w-7xl mx-auto mt-8 text-center text-sm text-slate-500 dark:text-zinc-400">
-                {cardsError
-                  ? "Couldn't load the card data for this server. Please reload the page."
-                  : "Loading card data…"}
+                {cardsError ? t.loadCardsError : t.loadingCards}
               </div>
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-[36rem_minmax(0,1fr)] gap-4 items-start">
